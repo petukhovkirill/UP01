@@ -1,0 +1,138 @@
+CREATE TABLE IF NOT EXISTS public."Appointments"
+(
+    idappointments serial NOT NULL,
+    app_date date,
+    app_time time without time zone,
+    iddoctors integer,
+    idpatients integer,
+    CONSTRAINT "Appointments_pkey" PRIMARY KEY (idappointments)
+);
+
+CREATE TABLE IF NOT EXISTS public."Doctors"
+(
+    iddoctors serial NOT NULL,
+    fio character varying(100) COLLATE pg_catalog."default",
+    telephone character varying(18) COLLATE pg_catalog."default",
+    speciality character varying(100) COLLATE pg_catalog."default",
+    CONSTRAINT "Doctors_pkey" PRIMARY KEY (iddoctors)
+);
+
+CREATE TABLE IF NOT EXISTS public."Doctors_Archive"
+(
+    iddoctors_archive serial NOT NULL,
+    fio character varying(100) COLLATE pg_catalog."default",
+    telephone character varying(18) COLLATE pg_catalog."default",
+    speciality character varying(100) COLLATE pg_catalog."default",
+    archive_date date DEFAULT CURRENT_DATE,
+    CONSTRAINT "Doctors_Archive_pkey" PRIMARY KEY (iddoctors_archive)
+);
+
+CREATE TABLE IF NOT EXISTS public."History"
+(
+    idhistory serial NOT NULL,
+    diagnosis character varying(100) COLLATE pg_catalog."default",
+    symptoms character varying(300) COLLATE pg_catalog."default",
+    start_illness date,
+    end_illness date,
+    idpatients integer,
+    CONSTRAINT "History_pkey" PRIMARY KEY (idhistory)
+);
+
+CREATE TABLE IF NOT EXISTS public."Patients"
+(
+    idpatients serial NOT NULL,
+    fio character varying(100) COLLATE pg_catalog."default",
+    birthday date,
+    telefon character varying(18) COLLATE pg_catalog."default",
+    address character varying(100) COLLATE pg_catalog."default",
+    CONSTRAINT "Patients_pkey" PRIMARY KEY (idpatients)
+);
+
+CREATE TABLE IF NOT EXISTS public."Patients_Archive"
+(
+    idpatients_archive serial NOT NULL,
+    fio character varying(100) COLLATE pg_catalog."default",
+    birthday date,
+    telefon character varying(18) COLLATE pg_catalog."default",
+    address character varying(100) COLLATE pg_catalog."default",
+    archive_date date DEFAULT CURRENT_DATE,
+    CONSTRAINT "Patients_Archive_pkey" PRIMARY KEY (idpatients_archive)
+);
+
+ALTER TABLE IF EXISTS public."Appointments"
+    ADD CONSTRAINT "Appointments_iddoctors_fkey" FOREIGN KEY (iddoctors)
+    REFERENCES public."Doctors" (iddoctors) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+
+ALTER TABLE IF EXISTS public."Appointments"
+    ADD CONSTRAINT "Appointments_idpatients_fkey" FOREIGN KEY (idpatients)
+    REFERENCES public."Patients" (idpatients) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+
+ALTER TABLE IF EXISTS public."History"
+    ADD CONSTRAINT "History_idpatients_fkey" FOREIGN KEY (idpatients)
+    REFERENCES public."Patients" (idpatients) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+
+
+INSERT INTO public."Patients" (fio, birthday, telefon, address) VALUES
+('Иванов Петр Сергеевич', '1985-03-15', '+7 (912) 345-67-89', 'г. Москва, ул. Ленина, д. 25, кв. 12'),
+('Смирнова Анна Викторовна', '1990-07-22', '+7 (923) 456-78-90', 'г. Санкт-Петербург, Невский пр-т, д. 45, кв. 3'),
+('Козлов Дмитрий Иванович', '1978-11-05', '+7 (934) 567-89-01', 'г. Екатеринбург, ул. Мира, д. 18, кв. 7'),
+('Петрова Мария Александровна', '1982-09-30', '+7 (945) 678-90-12', 'г. Новосибирск, ул. Кирова, д. 33, кв. 15'),
+('Сидоров Алексей Николаевич', '1995-12-10', '+7 (956) 789-01-23', 'г. Казань, ул. Баумана, д. 12, кв. 8'),
+('Федорова Елена Владимировна', '1988-04-18', '+7 (967) 890-12-34', 'г. Ростов-на-Дону, ул. Пушкинская, д. 67, кв. 22'),
+('Николаев Сергей Петрович', '1975-08-25', '+7 (978) 901-23-45', 'г. Владивосток, ул. Светланская, д. 89, кв. 4'),
+('Орлова Ольга Дмитриевна', '1992-01-14', '+7 (989) 012-34-56', 'г. Краснодар, ул. Красная, д. 56, кв. 11'),
+('Васильев Андрей Сергеевич', '1980-06-08', '+7 (990) 123-45-67', 'г. Сочи, ул. Навагинская, д. 23, кв. 9'),
+('Морозова Татьяна Ивановна', '1998-02-28', '+7 (901) 234-56-78', 'г. Нижний Новгород, ул. Большая Покровская, д. 34, кв. 6');
+
+
+INSERT INTO public."Doctors" (fio, telephone, speciality) VALUES
+('Алексеев Михаил Владимирович', '+7 (495) 123-45-67', 'Терапевт'),
+('Григорьева Светлана Петровна', '+7 (495) 234-56-78', 'Кардиолог'),
+('Денисов Игорь Александрович', '+7 (495) 345-67-89', 'Невролог'),
+('Кузнецова Елена Михайловна', '+7 (495) 456-78-90', 'Офтальмолог'),
+('Павлов Антон Сергеевич', '+7 (495) 567-89-01', 'Хирург'),
+('Романова Надежда Викторовна', '+7 (495) 678-90-12', 'Эндокринолог'),
+('Тимофеев Владислав Игоревич', '+7 (495) 789-01-23', 'Отоларинголог'),
+('Яковлева Ирина Николаевна', '+7 (495) 890-12-34', 'Гастроэнтеролог');
+
+
+INSERT INTO public."Appointments" (app_date, app_time, iddoctors, idpatients) VALUES
+('2024-01-15', '09:00:00', 1, 1),
+('2024-01-15', '10:30:00', 1, 2),
+('2024-01-16', '11:00:00', 2, 3),
+('2024-01-16', '14:00:00', 3, 4),
+('2024-01-17', '15:30:00', 4, 5),
+('2024-01-17', '16:00:00', 5, 6),
+('2024-01-18', '09:30:00', 6, 7),
+('2024-01-18', '12:00:00', 7, 8),
+('2024-01-19', '13:00:00', 8, 9),
+('2024-01-19', '17:00:00', 1, 10),
+('2024-01-20', '10:00:00', 2, 1),
+('2024-01-20', '11:30:00', 3, 2),
+('2024-01-22', '14:30:00', 4, 3),
+('2024-01-22', '15:00:00', 5, 4);
+
+
+INSERT INTO public."History" (diagnosis, symptoms, start_illness, end_illness, idpatients) VALUES
+('ОРВИ', 'Температура 38.5, кашель, насморк', '2024-01-10', '2024-01-17', 1),
+('Гипертоническая болезнь', 'Повышенное давление, головная боль', '2024-01-05', NULL, 2),
+('Остеохондроз', 'Боли в спине, ограничение движений', '2024-01-12', '2024-01-25', 3),
+('Гастрит', 'Боли в желудке, изжога, тошнота', '2024-01-08', '2024-01-20', 4),
+('Миопия', 'Снижение остроты зрения', '2024-01-01', NULL, 5),
+('Сахарный диабет 2 типа', 'Повышенная жажда, слабость', '2024-01-03', NULL, 6),
+('Отит', 'Боль в ухе, снижение слуха', '2024-01-14', '2024-01-22', 7),
+('Бронхит', 'Кашель с мокротой, одышка', '2024-01-11', '2024-01-19', 8),
+('Ангина', 'Боль в горле, температура 39', '2024-01-13', '2024-01-21', 9),
+('Аллергический ринит', 'Чиханье, зуд в носу, насморк', '2024-01-07', NULL, 10);

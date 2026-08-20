@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             Title="MedAdmin">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#42A5F5</Color>
+            <Color x:Key="Secondary">#29B6F6</Color>
+            <Color x:Key="LightGray">#F5F5F5</Color>
+            <Color x:Key="White">#FFFFFF</Color>
+            <Color x:Key="Error">#EF5350</Color>
+            <Color x:Key="Success">#66BB6A</Color>
+            <Color x:Key="Warning">#FFD54F</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <!-- Заголовок -->
+            <Label Text="MedAdmin" FontAttributes="Bold" FontSize="24" HorizontalOptions="Start" TextColor="#42A5F5" />
+
+            <!-- Статистика -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <!-- Пациенты -->
+                <Frame Grid.Column="0" Grid.Row="0" BackgroundColor="#42A5F5" BorderColor="#42A5F5" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Пациенты" TextColor="White" FontAttributes="Bold" />
+                        <Label x:Name="PatientsCountLabel" Text="0" TextColor="White" FontSize="20" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Врачи -->
+                <Frame Grid.Column="1" Grid.Row="0" BackgroundColor="#42A5F5" BorderColor="#42A5F5" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Врачи" TextColor="White" FontAttributes="Bold" />
+                        <Label x:Name="DoctorsCountLabel" Text="0" TextColor="White" FontSize="20" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Записи -->
+                <Frame Grid.Column="0" Grid.Row="1" BackgroundColor="#42A5F5" BorderColor="#42A5F5" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Записи" TextColor="White" FontAttributes="Bold" />
+                        <Label x:Name="AppointmentsCountLabel" Text="0" TextColor="White" FontSize="20" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Истории -->
+                <Frame Grid.Column="1" Grid.Row="1" BackgroundColor="#42A5F5" BorderColor="#42A5F5" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Истории" TextColor="White" FontAttributes="Bold" />
+                        <Label x:Name="HistoryCountLabel" Text="0" TextColor="White" FontSize="20" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Сегодня/Месяц -->
+                <Frame Grid.Column="0" Grid.Row="2" BackgroundColor="#F5F5F5" BorderColor="#E0E0E0" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Записи сегодня/месяц" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="AppointmentsTodayMonthLabel" Text="0 / 0" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" Grid.Row="2" BackgroundColor="#F5F5F5" BorderColor="#E0E0E0" CornerRadius="8" Padding="10">
+                    <VerticalStackLayout>
+                        <Label Text="Истории сегодня/месяц" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="HistoryTodayMonthLabel" Text="0 / 0" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Вкладки -->
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="5">
+                    <Button x:Name="TabPatients" Text="Пациенты" Clicked="OnTabClicked" BackgroundColor="#42A5F5" TextColor="White" CornerRadius="5" Padding="10,5" />
+                    <Button x:Name="TabDoctors" Text="Врачи" Clicked="OnTabClicked" BackgroundColor="#E0E0E0" TextColor="Black" CornerRadius="5" Padding="10,5" />
+                    <Button x:Name="TabAppointments" Text="Записи" Clicked="OnTabClicked" BackgroundColor="#E0E0E0" TextColor="Black" CornerRadius="5" Padding="10,5" />
+                    <Button x:Name="TabHistory" Text="История" Clicked="OnTabClicked" BackgroundColor="#E0E0E0" TextColor="Black" CornerRadius="5" Padding="10,5" />
+                    <Button x:Name="TabPatientsArchive" Text="Архив пац." Clicked="OnTabClicked" BackgroundColor="#E0E0E0" TextColor="Black" CornerRadius="5" Padding="10,5" />
+                    <Button x:Name="TabDoctorsArchive" Text="Архив врач." Clicked="OnTabClicked" BackgroundColor="#E0E0E0" TextColor="Black" CornerRadius="5" Padding="10,5" />
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- Контент вкладки -->
+            <ContentView x:Name="TabContent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
